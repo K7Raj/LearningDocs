@@ -1,0 +1,2 @@
+ngClass : directive allows you to dynamically set CSS classes on an HTML element by databinding an expression.
+
