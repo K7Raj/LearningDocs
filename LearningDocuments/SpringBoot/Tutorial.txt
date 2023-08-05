@@ -1,0 +1,406 @@
+Spring Famework
+
+Spring Goals:
+	- To create light weight java development using POJO's (Plain Old Java Object)
+	- Dependency Injection to promote loose coupling
+	- Minimize boilerplate java code
+
+Core Container    : Beans, Core,SpEL, Context (Factory for creating beans and manage dependencies)
+Infrastructure    : AOP, Aspects, Instrumentation, Messaging (Aspect Oriented Programming) - Add functionality to objects declaratively. - Logging,Security,transactions,.etc..
+Data Access Layer : JDBC, ORM, Transactions (OSM, JSM) 
+					--> SpringJDBC(Reduces aspect of code by 50%), 
+					--> ORM (Provides lot support to Hibernate),
+					--> JMS (for sending async messages to a message broker) and (Reduces aspect of code by 50%),
+					--> Transactions (allows transactions of methods, objects easily behind scenes)
+
+Web Layer         : Servelet, WebSocket, Web
+
+Maven : Project Management Tool
+	- POM.xml (Project Object Model File) : Configutration file of ur project
+	- Pom Structure 	
+		- Project Meta data
+		- Dependencies
+		- plug ins : For customization
+	- Project coordinates (GAV - GroupID ArtifactID Version):
+		- GroupID - basically name of ur cmpny/grp
+		- ArtifactID - name of the project
+		- Version (Optional, but adding this will avoid repeatable builds) - specific release number 
+	- https://search.maven.org is the path whee u can get all GAV req for projects
+	
+Spring Boot Project Structure :
+	- it uses standard maven directory structure
+	- mvnw, mvnw.cmd - Maven wrpper files : if we dont have correct version in system it will get that installed for us.
+	- mvn clean compile test
+	- POM File - same as above.
+		- spring-boot-starter-web , spring-boot-starter-test from org.springframework.boot
+			- spring-boot-starter-web has spring-web, spring-webmvc, hibernate-validator, tomcat, JSON...etc
+	- Spring boot maven plugin : spring-boot-maven-plugin from org.springframework.boot will make easy to run application from maven
+	- application,properties : will have all the properties like server.port:8085 --> this will migtrate default host port 8080 to 8085
+	- read them from rest controller :
+		- @value("$(<prop_name>)") e.g.:@value("$(server.port)")
+	- static directory in resources: js,css,html,pdf,img..etc will be stored  --> Springboot will load automatically for ur application
+	- dont use webapp directory incase of its jar packaging. this will not be applicable.
+
+Minimum dependecy needed for development: spring boot starters
+	- Spring MVC --> spring-boot-starter-web has spring-web, spring-webmvc, hibernate-validator, tomcat, JSON...etc
+	- www.luv2code.com/spring-boot-starters has all detailed list of starters
+	
+spring boot starter parent:
+	- by default it will be in spring framework 
+	- it has UTF Version, (JAVA Version)compiler level,..etc
+	- we can even overwrite this with <properties>...</properties>
+	- other starter dependencies inherits from spring-boot-starter like spring-boot-starter-***
+	
+Spring boot dev tools:
+	- for any source code  changes we have to restrart the application so here comes soln. called spring-boot-dev-tools
+	- this will automatically restarts applictaion when u do any changes in source code
+	- spring-boot-dev-tools from org.springframework.boot
+	- intellij needs some additional config, 
+		- preferences --> build,execution,deployment --> compiler --> enable "Build Project Automatically"	
+		- Preferences --> Advanced Settings --> enable "Allow Auto make to start....."
+	- Demo for adding this dependency in pom.xml
+		- <dependency>
+				<groupId>org.springframework.boot</groupId>
+				<artifactId>spring-boot-dev-tools</artifactId>
+		  </dependency>
+
+Spring boot actuator:
+	- Exposes endpoint to monitor and manage your application.
+	- no need any changes in code will get new rest endpoint for free
+	- Demo for adding this dependency in pom.xml
+		- <dependency>
+				<groupId>org.springframework.boot</groupId>
+				<artifactId>spring-boot-starter-actuator</artifactId>
+		  </dependency>
+	- Automatically exposes endpoints for metrices out-of-box
+	- end points are prefixed with /actuator like https://localhost:8080/actuator/health
+	- /info can be informative : (Below update will  will expose /info)
+		- management.endpoints.web.exposure.include=health,info  --> by simply giving comma it will expose enpoinds automatially
+		- management.info.env.enabled=true
+		- for customizaton,  <info.xxx will convert into xxx JSON object>
+			- info.app.name=<Name_of_Application>
+			- info.app.desription=<Some_Desc>
+			- info.app.version=<App_Verison>
+	- 10+ endpoints available in SpringBoot Actuators, for full list visit www.luv2code.com/actuator-endpoints
+	- management.endpoints.web.exposure.include==* will expose all end points
+	- to avoid exposing beans and all we use spring-boot-starter-securitY
+	- Demo for adding this dependency in pom.xml
+		- <dependency>
+				<groupId>org.springframework.boot</groupId>
+				<artifactId>spring-boot-starter-securitY</artifactId>
+		  </dependency>
+		- this will ask us prompt for login for seeing some critical endpoints
+		- by default userName : userName
+		- password will be generated from the console
+		- for userdefined UserName and Password
+			- spring.security.user.name=kesav
+			- spring.security.user.password=123456
+		- For excluding endpoints, 
+			- management.endpoints.web.exposure.exclude=health,info
+		For more details, Visit https://docs.spring.io/spring-boot/docs/current/actuator-api/htmlsingle/
+
+Run from cmd:
+	1. java -jar <jar_name>
+	2. mvnw springboot:run or mvn clean compile test
+		- spring-boot-maven-plugin lead us to do for jar/war with mvnw springboot:run
+		- ./mvnw package --> create JAR in target folder
+		- cd target
+		- ls *.jar
+		- java -jar <jar_name>.jar
+		
+		- ./mvnw spring-boot:run --> this will not run from JAR
+		
+Spring Boot - Custom Application Properties:
+	- we can add any prop into application.properties file in src/main/resources path
+	- Spring Boot can access this prop by @Value
+		- @Value=("${<prop_name_from_file>}")
+		  public String str;
+	
+Spring Boot Properties:
+	- CORE: 
+		- Log Levels
+			- logging.level.org.springframework=DEBUG
+			- logging.level.org.hibernate=TRACE
+			- logging.level.com.kesav=INFO
+		- Log file Name
+			- logging.file=<filename>.log
+	- WEB Prop :
+		- Change Server port	
+			- server.port=8085
+		- context-path of application --> shows conext path from https://localhost:8080/my-silly-app
+			- server.servelet.context-path=/my-silly-app
+		- session time out
+			- server.servlet.session.timeout=15m --> m stands for minute in default its 30m
+	- Actuator Prop
+		- management.endpoints.web.exposure.include=health,info
+		- management.endpoints.web.exposure.exclude=health,info
+		- management.endpoints.web.base-path=/actuator
+	- Security Properties
+		- spring.security.user.name=kesav
+		- spring.security.user.password=123456
+	Data Properties
+		- spring.datasources.url=jdbc:mysql://localhost:3306/ecomerce
+		- spring.datasources.username=kesav
+		- spring.datasources..password=123456
+
+Inversion Of Control: --> The approach of outsourcing the construction and management of objects.
+	- myapp <---- Give_me_a_coach_obj ---> (Spring-ObjectFactory) <---- Config_file (CricketCoach, HockeyCoach..etc)
+	- Primary fuction of Spring container :
+		- Create and manage Obects (Inversion of Control)
+		- Inject object dependencies (Dependency Injection)
+	- config done by java annotation/java source code.
+
+Spring Dependency Injection:
+	-Types:
+		- Constructor Injection
+		- Setter Injection
+	- Spring will scan for @Components Class
+	- `WebBrowser (Send:/gailyWorkOut receive:"Do Excercise..!!") <---> DemoController (Send:getDailyWorkOut() receive:"Do Excercise..!!") <---> Coach
+	- @Component will marks the class as spring Bean and also makes it for available for dependency Injection (A regular java class that manages by Spring)
+	
+	- Code Example:
+		- Coach.java --> 1. Create interface
+			public interface Coach {
+				String getDailyWorkOut();
+			}
+		- CricketCoach.java --> 2. craete cComponent Class which will be class as bean
+			import org.springframework.stereotype.component;
+			
+			@Components
+			public class CricketCoach implements Coach {
+				@Override
+				public String getDailyWorkOut() {
+					return "Do Excercise..!!";
+				}
+			}
+		- DemoController.java
+			import org.springframework.beans.factory.annotation.Autowired;
+			import org.springframework.web.bind.annotation.RestCntraoller;
+			
+			@restController --> 3.making rest controller class
+			public class DemoController {
+				private Coach myCoach;
+				
+				@Autowired --> 4. Making Autowired dependency
+				public DemoController(Coach theCoach) {
+					myCoach=theCoach;
+				}
+				
+				@GetMapping("/dailyworkout") --> 5. finally, making GetMapping
+				public String getDailyWorkOut() {
+					return myCoach.getDailyWorkOut();
+				}
+			}
+
+Constructor Injection :
+	- For the above same code, Behid scene the spring framework will do as follows; 
+		---> Constructor Injection (for Required dependencies)
+		Coach theCoach=new CricketCoach();
+		DemoController demoController=new DemoController(theCoach);
+
+Component Scanning : --> Spring will scan your java classes for special annotations like @Component..etc. and auto register to spring container
+	- @SpringBootApplication - enables AutoConfiguration, ComponentScanning, AdditionaConfiguration
+		- @EnableAutoConfiguration : Enable SpringBoot auto-configuration Support
+		- @ComponentScan : Enable componnet scanning of current package also, recursively scans subpackages
+		- @Configuration : able to register extra bean with @Bean (OR) import other configutration classes
+	- @SpringApplication - Bootstrap your Spring Boot Application
+	- for explicit @Component scan for Spring boot will be as follows,
+		- @SpringBootApplication(scanBasePackages={"<packg1>","<packg2>","<packg3>"}) in main func class
+	E.g.: 
+		import org.springframework.boot.SpringApplication;  
+		import org.springframework.boot.autoconfigure.SpringBootApplication;  
+		
+		@SpringBootApplication  
+		public class SpringBootApplicationRun  {  
+		
+		public static void main(String[] args) {  
+			SpringApplication.run(SpringBootApplicationRun.class, args);  
+		} 
+		
+		}  
+		
+Setter Injection :
+	- Autowire Example: 
+		- Inject Coach implementation
+		- Spring will scan for @Components
+		- Anyone implements the coach interface???
+		- if so, let's inject them. for example: CricketCoach
+	- Development Process for Setter Injection,
+		- create setter method in class for injection
+		- configure the dependency injection with @Autowired annotation
+	---> Setter Injection (for Optional dependencies)
+	Coach theCoach=new CricketCoach();
+	DemoController demoController=new DemoController(theCoach);
+	demoController.setCoach(theCoach);
+	
+	- Code Example:
+		- Coach.java --> 1. Create interface
+			public interface Coach {
+				String getDailyWorkOut();
+			}
+		- CricketCoach.java --> 2. craete cComponent Class which will be class as bean
+			import org.springframework.stereotype.component;
+			
+			@Components
+			public class CricketCoach implements Coach {
+				@Override
+				public String getDailyWorkOut() {
+					return "Do Excercise..!!";
+				}
+			}
+		- DemoController.java
+			import org.springframework.beans.factory.annotation.Autowired;
+			import org.springframework.web.bind.annotation.RestCntraoller;
+			
+			@restController --> 3.making rest controller class
+			public class DemoController {
+				private Coach myCoach;
+				
+				@Autowired --> 4. Making Autowired dependency with setter method
+				public void setCoach(Coach theCoach) {
+					myCoach=theCoach;
+				}
+			
+			}
+
+Field Injection with annotations and autowiring:
+	- inject dependencies by setting field values on your class directly (even private fields)
+	- accomplieshed by using java reflection
+	
+	-Code Eg:
+		@restController --> 3.making rest controller class
+		public class DemoController {
+			@Autowired
+			private Coach myCoach;
+			
+			---> No need of any constructor/setter method it will be auto configured by spring
+			
+			@GetMapping("/dailyworkout") --> 5. finally, making GetMapping
+			public String getDailyWorkOut() {
+				return myCoach.getDailyWorkOut();
+			}		
+		
+		}
+			
+Annotation Autowiring and Qualifiers:
+	- on below if we autowired which will spring pick,
+		public class CricketCoach implements Coach {
+			@Override
+			public String getDailyWorkOut() {
+				return "Do Batting..!!";
+			}
+		}
+		public class HockeyCoach implements Coach {
+			@Override
+			public String getDailyWorkOut() {
+				return "Do hit harder..!!";
+			}
+		}
+	- To be specific we use @Qualifier annotation
+	- 	@restController --> 3.making rest controller class
+		public class DemoController {
+			
+			private Coach myCoach;
+			
+			@Autowired
+			public DemoController((@Qualifier("cricketCoach") Coach theCoach) {
+				myCoach=theCoach;
+			}
+			
+			@GetMapping("/dailyworkout") --> 5. finally, making GetMapping
+			public String getDailyWorkOut() {
+				return myCoach.getDailyWorkOut();
+			}		
+		
+		}
+		
+	- For Setter injection,
+		@Autowired
+		public void setCoach((@Qualifier("cricketCoach") Coach theCoach) {
+			myCoach=theCoach;
+		}
+
+@Primary Annotation:
+	- instread using @Qualifier we can use alternate soln,
+		- @Primary --> declare on @Component class
+	- it should be only one
+	- @Qualifier has higher prior than @Primary if we use anywhere both
+	
+@Lazy Initialization:
+	- when app starts all beans were initialized and make them available.
+	- if we have @Lazy,
+		- it is needed for dependency injection
+		- or its is explicitly requested
+	- spring.main.lazy.initialization=true --> all beans were in Lazy and no beans were created intil they needed
+	
+Bean Scopes:
+	- Default scope is singleton
+		- it will create only one instance of bean by default
+		- it is cached in memory
+		- all dependency will be reference to same bean
+		- create same instance for below,
+			private Coach myCoach;
+			private Coach hisCoach;
+			
+			@Autowired
+			public DemoController((@Qualifier("cricketCoach") Coach theCoach, (@Qualifier("cricketCoach") Coach theHisCoach) {
+				myCoach=theCoach;
+				hisCoach=theHisCoach;
+			}
+		- we can explicitly define scope of bean 
+			@Component
+			@Scope(ConfigurationBeanFactory.SCOPE_SINGLETON)
+			public class CricketCoach implements Coach {
+				...
+			}
+
+Prototype Scope:
+	-New object instance for each injection
+		@Component
+		@Scope(ConfigurationBeanFactory.SCOPE_PROTOTYPE)
+		public class CricketCoach implements Coach {
+			...
+		}
+	
+	Eg:
+		Public class DemoController{
+		
+		private Coach myCoach;
+		private Coach hisCoach;
+		
+		@Autowired
+		public DemoController((@Qualifier("cricketCoach") Coach theCoach,
+							  (@Qualifier("cricketCoach") Coach theHisCoach) {
+			myCoach=theCoach;
+			hisCoach=theHisCoach;
+		}
+		
+		...
+		}
+		
+Checking Scope:
+
+	@RestController
+	Public class DemoController{
+		
+		private Coach myCoach;
+		private Coach hisCoach;
+		
+		@Autowired
+		public DemoController((@Qualifier("cricketCoach") Coach theCoach,
+							  (@Qualifier("cricketCoach") Coach theHisCoach) {
+			myCoach=theCoach;
+			hisCoach=theHisCoach;
+		}
+		
+		@GetMapping("/check")
+		public String check(){
+			return "comparing beans: myCoach==hisCoach, "+(myCoach==hisCoach);
+		}
+		...
+	}
+
+	
+		
+		...
+		}
