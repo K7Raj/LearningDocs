@@ -1,0 +1,185 @@
+jQuery is a JavaScript Library.
+jQuery greatly simplifies JavaScript programming.
+jQuery is easy to learn.
+
+What is jQuery?
+	it is a lightweight, "write less, do more", JavaScript library.
+	Purpose : make it much easier to use JavaScript on your website.
+	jQuery : converts multiple lines of JavaScript code to single line jQuery code (methods) to accomplish task.
+	jQuery also simplifies a lot of the complicated things from JavaScript, like AJAX calls and DOM manipulation.
+
+The jQuery library contains the following features:
+	HTML/DOM manipulation
+	CSS manipulation
+	HTML event methods
+	Effects and animations
+	AJAX
+	Utilities
+	
+Adding jQuery to Your Web Pages,
+	Download the jQuery library from jQuery.com.
+	Include jQuery from a CDN, like Google.
+
+Downloading jQuery: (Source : https://jquery.com/download/ )
+	Production version - this is for your live website because it has been minified and compressed
+	Development version - this is for testing and development (uncompressed and readable code)
+	
+	Representation: (declare the file name in your HTML file to add feature of jQuery)
+	<head>
+	<script src="jquery-3.6.4.min.js"></script>
+	</head>
+	
+	Google CDN (Content Delivery Network):
+	<head>
+	<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+	</head>
+
+---------------------------------------------------------------------------------------------------
+
+jQuery Syntax: (tailor-made for selecting HTML elements and performing some action on the element(s)
+	Basic syntax is: $(selector).action()
+		A $ sign to define/access jQuery
+		A (selector) to "query (or find)" HTML elements
+		A jQuery action() to be performed on the element(s)
+		
+		Examples:
+			$(this).hide() - hides the current element.
+			$("p").hide() - hides all <p> elements.
+			$(".test").hide() - hides all elements with class="test".
+			$("#test").hide() - hides the element with id="test".
+
+The Document Ready Event, (This is to prevent any jQuery code from running before the document is finished loading (is ready))
+	$(document).ready(function(){
+		// jQuery methods go here...
+	});
+	
+jQuery Selectors: (to select and manipulate HTML element(s))
+	They used to "find" (or select) HTML elements based on their name, id, classes, types, attributes, values of attributes and much more. 
+	It's based on the existing CSS Selectors, and in addition, it has some own custom selectors.
+	All selectors in jQuery start with the dollar sign and parentheses: $().
+	
+Types of Selector:
+	Element Selector: (Selects based on element (HTML Tag) name)
+		<P> <div> <h1> --> are some of example of this type selector.
+		Example: $("p")
+		$(document).ready(function(){
+		  $("button").click(function(){
+		    $("p").hide();
+		  });
+		});
+		
+	ID Selector: (Selects id attribute of an HTML tag to find the specific element)
+		Example: $("#test")
+		
+	Class Selector: (Selects finds elements with a specific class)
+		Example: $(".class")
+		
+	Types:
+		$("*")					: Selects all elements	
+		$(this)					: Selects the current HTML element	
+		$("p.intro")			: Selects all <p> elements with class="intro"	
+		$("p:first")			: Selects the first <p> element	
+		$("ul li:first")		: Selects the first <li> element of the first <ul>	
+		$("ul li:first-child")	: Selects the first <li> element of every <ul>	
+		$("[href]")				: Selects all elements with an href attribute	
+		$("a[target='_blank']")	: Selects all <a> elements with a target attribute value equal to "_blank"	
+		$("a[target!='_blank']"): Selects all <a> elements with a target attribute value NOT equal to "_blank"	
+		$(":button")			: Selects all <button> elements and <input> elements of type="button"	
+		$("tr:even")			: Selects all even <tr> elements	
+		$("tr:odd")				: Selects all odd <tr> elements
+	
+Events: (Actions on web page are called events) 
+	Mouse Events	Keyboard Events	Form Events	Document/Window Events
+	click			keypress		submit		load
+	dblclick		keydown			change		resize
+	mouseenter		keyup			focus		scroll
+	mouseleave	 					blur		unload
+	
+Syntax : $("p").click();
+
+dblclick()	 : double-click the HTML element.
+mouseenter() : mouse pointer enters the HTML element.
+mouseleave() : mouse pointer leaves the HTML element.
+mousedown()  : when the left, middle or right mouse button is pressed down.
+mouseup() 	 : when the left, middle or right mouse button is released.
+hover()		 : when hovers over any specific element, second function executed when mouse leaves that element.
+				$("#p1").hover(function(){
+				  alert("You entered p1!");
+				},
+				function(){
+				  alert("Bye! You now leave p1!");
+				});
+focus()		 : executed when the form field gets focus.
+				$("input").focus(function(){
+				  $(this).css("background-color", "#cccccc");
+				});
+blur() 		 : executed when the form field loses focus.
+				$("input").blur(function(){
+				  $(this).css("background-color", "#ffffff");
+				});
+on() 		 : attaches one / more event handler function in same function.
+				Example : (one event handler)
+				$("p").on("click", function(){
+				  $(this).hide();
+				});
+				
+				Example : (Multiple event handler)
+				$("p").on({
+				  mouseenter: function(){
+				    $(this).css("background-color", "lightgray");
+				  },
+				  mouseleave: function(){
+				    $(this).css("background-color", "lightblue");
+				  },
+				  click: function(){
+				    $(this).css("background-color", "yellow");
+				  }
+				});
+				
+-----------------------------------------------------------------------------
+jQuery Effects
+
+Hide and Show:
+	Example :
+		$("button").click(function(){
+		  $("p").hide(1000);
+		});
+		
+	Syntax:
+		$(selector).hide(speed,callback);
+		$(selector).show(speed,callback);
+		
+	speed parameter (optional)   : specifies the speed of the hiding/showing, 
+								   and can take the following values: "slow", "fast", or milliseconds.
+	callback parameter (optional): function to be executed after the hide() or show() method completes.
+
+Toggle:
+	Example :
+		$("button").click(function(){
+		  $("p").toggle();
+		});
+		
+	Syntax:
+		$(selector).toggle(speed,callback);
+		
+	speed parameter (optional)   : take the following values: "slow", "fast", or milliseconds.
+	callback parameter (optional): function to be executed after toggle() completes.
+
+Method			Description
+animate()		Runs a custom animation on the selected elements
+clearQueue()	Removes all remaining queued functions from the selected elements
+delay()			Sets a delay for all queued functions on the selected elements
+dequeue()		Removes the next function from the queue, and then executes the function
+fadeIn()		Fades in the selected elements
+fadeOut()		Fades out the selected elements
+fadeTo()		Fades in/out the selected elements to a given opacity
+fadeToggle()	Toggles between the fadeIn() and fadeOut() methods
+finish()		Stops, removes and completes all queued animations for the selected elements
+hide()			Hides the selected elements
+queue()			Shows the queued functions on the selected elements
+show()			Shows the selected elements
+slideDown()		Slides-down (shows) the selected elements
+slideToggle()	Toggles between the slideUp() and slideDown() methods
+slideUp()		Slides-up (hides) the selected elements
+stop()			Stops the currently running animation for the selected elements
+toggle()		Toggles between the hide() and show() methods
