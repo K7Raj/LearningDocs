@@ -9,7 +9,7 @@ condition : signer_val != acc . branch = branch . length(acc)>=10 . ltrim,trom(a
 
 --BULK COLLECT with FORALL incorprated in SELECT on TABLE JOIN Statement.
 CREATE TABLE TEMP AS
-select a.account_number,b.branch_code from common_data.account a, common_data.branch b
+select a.account_number,b.branch_code from db_schema.account a, db_schema.branch b
 where a.branch_code=b.branch_code;
 
 DECLARE
@@ -23,11 +23,11 @@ DECLARE
 BEGIN
 	select a.account_number,b.branch_code 
 	BULK COLLECT INTO acc_branch_list
-	from common_data.account a
-	INNER JOIN common_data.branch b ON a.branch_code=b.branch_code;
+	from db_schema.account a
+	INNER JOIN db_schema.branch b ON a.branch_code=b.branch_code;
 	
 	FORALL I IN acc_branch_list.FIRST..acc_branch_list.LAST
-		UPDATE COMMON_DATA.BACKUP_CLEANUP C SET C.CUST_VAL=I.account_number
+		UPDATE db_schema.BACKUP_CLEANUP C SET C.CUST_VAL=I.account_number
 		WHERE C.SIGNER_VAL != I.account_number AND C.BRANCH_CODE=I.BRANCH_CODE 
 		AND LENGTH(I.account_number)>10 AND LTRIM(TRIM(C.account_number))=I.SIGNER_VAL;
 END;
