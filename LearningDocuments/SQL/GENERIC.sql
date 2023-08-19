@@ -2,4 +2,4 @@
 select ascii('&') as ascii_value from dual;
 
 --get char of resprctive ascii value
-select char(ascii('&')) as ascii_char from dual; --ascii('&') this give ascii char
+select char(ascii('&')) as ascii_char from dual; --ascii('&') this give ascii value of the char
