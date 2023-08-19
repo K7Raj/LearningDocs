@@ -93,14 +93,14 @@ Events: (Actions on web page are called events)
 	click			keypress		submit		load
 	dblclick		keydown			change		resize
 	mouseenter		keyup			focus		scroll
-	mouseleave	 				    blur		unload
+	mouseleave	 				blur		unload
 	
 Syntax : $("p").click();
 
-dblclick()	     : double-click the HTML element.
-mouseenter()	 : mouse pointer enters the HTML element.
-mouseleave()	 : mouse pointer leaves the HTML element.
-mousedown() 	 : when the left, middle or right mouse button is pressed down.
+dblclick()		 : double-click the HTML element.
+mouseenter()		 : mouse pointer enters the HTML element.
+mouseleave()		 : mouse pointer leaves the HTML element.
+mousedown() 		 : when the left, middle or right mouse button is pressed down.
 mouseup() 		 : when the left, middle or right mouse button is released.
 hover()			 : when hovers over any specific element, second function executed when mouse leaves that element.
 					$("#p1").hover(function(){
@@ -167,19 +167,19 @@ Toggle:
 
 Method			Description
 animate()		Runs a custom animation on the selected elements
-clearQueue()	Removes all remaining queued functions from the selected elements
+clearQueue()		Removes all remaining queued functions from the selected elements
 delay()			Sets a delay for all queued functions on the selected elements
 dequeue()		Removes the next function from the queue, and then executes the function
 fadeIn()		Fades in the selected elements
 fadeOut()		Fades out the selected elements
 fadeTo()		Fades in/out the selected elements to a given opacity
-fadeToggle()	Toggles between the fadeIn() and fadeOut() methods
+fadeToggle()		Toggles between the fadeIn() and fadeOut() methods
 finish()		Stops, removes and completes all queued animations for the selected elements
 hide()			Hides the selected elements
 queue()			Shows the queued functions on the selected elements
 show()			Shows the selected elements
 slideDown()		Slides-down (shows) the selected elements
-slideToggle()	Toggles between the slideUp() and slideDown() methods
+slideToggle()		Toggles between the slideUp() and slideDown() methods
 slideUp()		Slides-up (hides) the selected elements
 stop()			Stops the currently running animation for the selected elements
 toggle()		Toggles between the hide() and show() methods
