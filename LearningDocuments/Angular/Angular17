@@ -1,0 +1,120 @@
+PS C:\Users\Hp\AngularWorkspace> java -version
+java version "1.8.0_202"
+Java(TM) SE Runtime Environment (build 1.8.0_202-b08)
+Java HotSpot(TM) 64-Bit Server VM (build 25.202-b08, mixed mode)
+PS C:\Users\Hp\AngularWorkspace> node -v
+v20.11.1
+PS C:\Users\Hp\AngularWorkspace> npm -v
+10.5.0
+PS C:\Users\Hp\AngularWorkspace> 
+
+{ title: 'Explore the Docs', link: 'https://angular.dev' },
+{ title: 'Learn with Tutorials', link: 'https://angular.dev/tutorials' },
+{ title: 'CLI Docs', link: 'https://angular.dev/tools/cli' },
+{ title: 'Angular Language Service', link: 'https://angular.dev/tools/language-service' },
+{ title: 'Angular DevTools', link: 'https://angular.dev/tools/devtools' },
+
+
+Angular Documentation
+
+AngularJS - Totally different in its structure and very initial fremework designed.
+Angular 2 (2016) - first angular version with total change
+
+For managing and enabling features better angular product development team came up with feature called @angular-cli.
+this supports with various feature that capable to makes easier on angular project development.
+Home Doc page for angular - https://v17.angular.io/docs
+Angular Setup - https://v17.angular.io/guide/setup-local
+
+Install npm and node version from https://nodejs.org/en with Download Node.js (LTS) Version.
+This is essential to support angular-cli required to build angular projects.
+
+To Create first Angular Project:
+install node and npm to your system.
+Install angular cli in your system globally : npm install -g @angular/cli@17
+Now install one IDE (Feasible to your option) - Prefferd VS Code,
+	open your project folder
+	craete angular project with : ng new my-first-app
+	cd my-first-app
+	npm start --> runs your local development server (executes ng serve from angular-cli)
+	local 4200 --> will serve your application in default.
+npm install (one time command) --> will install all those dependencies declared in package.json
+
+Angular Essentials:
+tsconfig.app.json,tsconfig.json,tsconfig.spec.json
+--> handles those event how actually this ts should convert to js code. 
+	to progress execution in browser.
+
+package.json --> manages dependencies for your application.
+angular.json --> contains extra config for angular provided features.
+
+.editorconfig --> manages editor configuration.
+.gitignore	  --> has version controle configuration.
+
+src
+	app --> major angular components maintained
+		app.component.css
+		app.component.html
+		app.component.spec.ts
+		app.component.ts
+		app.config.ts
+		app.routes.ts
+	assets --> store images
+	favicon.ico --> sample image
+	index.html  --> main html file
+	main.ts --> first code file to load angular application
+		main ts file which loaded to browser as js file. contains bootstrapcomponent to load appcomponent.
+	style.ts --> main css file
+
+for craeting components
+ng generate component user (or> ng g c user 
+
+Approaches for updating State:
+
+	Two ways of approaching state:
+		1. Relying on Zone.js & Angular's change detection mechanism (works automatically, no special instructions required. Supported since Angular 2)
+		2. Signals - To notify angular about values change & required UI updates (Requires usage of special "signal" instructions & code (Supports since Angular 16)
+
+Signals are Trackable data container: A signal is an object that stores a value (any type of value, including nested objects)
+Angular manages subscription to the signal to get notified about value change.
+	when a change occurs, Angular is then able to update the part of the UI that needs to be updating.
+	
+Signals Syntax:
+	HTML:
+		<img [src]="imagePath()" [alt]="selectedUser().name"/>
+		<span>{{ selectedUser().name }}</span>
+		imagePath() --> imprted as uniqu reference
+		selectedUser().name --> importing signal value
+
+	JS/TS:
+		import { Component, computed, signal } from '@angular/core';
+		
+		selectedUser=signal(DUMMY_USER_LIST[randomIndex])
+		imagePath=computed(()=>'assets/'+this.selectedUser().avatar) //-->individual prop transfer using computed 
+		
+		getUserdetails(){
+			const randomIndex=Math.floor(Math.random()*DUMMY_USER_LIST.length)
+			this.selectedUser.set(DUMMY_USER_LIST[randomIndex]) //--> Signal representation to get changes
+			//this.selectedUser=DUMMY_USER_LIST[randomIndex] ---> Usual representation of satte variable transfer
+		  }
+		  
+Input Feature:
+We defining input for the reason, says that when the variable is not initalized in smae TS file but we definitely asssign the value to it in someother file.
+This feature will taken as that we already created this variable and assigned value to it in different file.
+
+required --> this applies feature, when variable is not initialized in home file it will throw error
+Code Snippet:
+	import { Input } from '@angular/core';
+	@Input({required:true}) avatar!:string
+	@Input({required:true}) name!:string
+	
+input feature:
+	input is a generic function defined in typescript.
+	input<T>() InputSignal<T>;
+Code Snippet:
+	import { input } from '@angular/core';
+	avatar=input<string>();
+	name=input<string>();
+	
+	to make it as required.
+	avatar=input.required<string>();
+	name=input.required<string>();
