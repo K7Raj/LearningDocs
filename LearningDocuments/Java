@@ -1,26 +1,112 @@
-OOPS Concepts:
-	- Polymorphism : If one task is performed in different ways
-	- Encapsulation : Binding (or wrapping) code and data together into a single unit
-	- Object : Any entity that has state and behavior is known as an object
-	- Class : Collection of objects is called class. It is a logical entity.
-	- Abstraction : Hiding internal implementation and showing functionality only
-	- Inheritance : When one object acquires all the properties and behaviors of a parent object
-		parent-child relationship (is-a relationship)
-		Eg : Product (id, brand, cost)
-			 Televison extends Product (size, type, variation, ostype --> Television instance, id, brand, cost --> will be inherited from Product class)
+Data Structures:
+	- a way of storing and organizing data in system so that it can be used efficiently.
+	
+Types of Data Structures
+	- elements are sequentially ordered 
+		Types :
+			Stack (LIFO Principle)
+			Queue (FIFO Principle)
+		
+Stack - an abstract data structure, collection of objects inserted and removed in LIFO principle.
+	push & Pop will be performed only on top (last inserted/available element)
+	Push: Adds elements to the stack (push method).
+	Peek: Retrieves the top element without removing it (peek method).
+	Pop: Removes the top element from the stack (pop method).
+	Is Empty: Checks if the stack is empty (isEmpty method).
+	Search: Finds the position of an element (1-based index) using search.
+	
+Eg: import java.util.Stack;
 
-Other OOPS Concept,
-	- Coupling : refers to the knowledge or information or dependency of another class
-		Strong Coupling - if a class has details info of another class
-		Weak Coupling - We use private, protected and public to modify visibility level of class/method, we use interface for weaker type coupling
-	- Cohesion : refers to the level of a component which performs a single well-defined task
-		Strong Cohensive Class - (Single & Well-defined task performed) java.io coz, it has only I/O classes in it.
-		Weaker Cohensive Class - (split task into 2 parts) java.util coz, it has many other classes in it.
-	- Association : Association represents the relationship between the objects
-		One to One	 - 1 country have 1 Prime Minister
-		One to Many	 - 1 Prime Minister have Many Ministers
-		Many to One	 - 1 Minister have 1 Prime Minister
-		Many to Many - Many Ministers have many departments
-	- Aggregation : Aggregation is a way to achieve Association
-	- Composition : composition is also a way to achieve Association
+	public class StackExample {
+		public static void main(String[] args) {
+			// Create a Stack
+			Stack<String> stack = new Stack<>();
+
+			// Push elements onto the stack
+			stack.push("Apple");
+			stack.push("Banana");
+			stack.push("Cherry");
+
+			// Display the stack
+			System.out.println("Stack: " + stack);
+
+			// Peek the top element
+			System.out.println("Top element (peek): " + stack.peek());
+
+			// Pop elements from the stack
+			System.out.println("Popped element: " + stack.pop());
+			System.out.println("Stack after pop: " + stack);
+
+			// Check if stack is empty
+			System.out.println("Is stack empty? " + stack.isEmpty());
+
+			// Search for an element
+			System.out.println("Position of 'Apple': " + stack.search("Apple"));
+		}
+	}
+
+	Output:-
+	Stack: [Apple, Banana, Cherry]
+	Top element (peek): Cherry
+	Popped element: Cherry
+	Stack after pop: [Apple, Banana]
+	Is stack empty? false
+	Position of 'Apple': 2
+				
+Queue - another type of abstract data structure, collection of objectes inserted/removed using FIFO principle.
+	Enqueue - adding an element at any point of the queue.
+	Dequeue - Remove an element only which is at the top of queue.
+	
+	Add Elements: Use the add method to enqueue elements.
+	Peek: Retrieves the front element without removing it (peek method).
+	Poll: Removes the front element from the queue (poll method).
+	Is Empty: Checks if the queue is empty (isEmpty method).
+	
+	queue.clear() - clears queue
+	queue.size() - gets size of the queue
+	queue.contains("value") - checks if value is present in queue and returns boolean
+	
+Eg: import java.util.LinkedList;
+	import java.util.Queue;
+
+	public class QueueExample {
+		public static void main(String[] args) {
+			// Create a Queue
+			Queue<String> queue = new LinkedList<>();
+
+			// Add elements to the queue
+			queue.add("Alice");
+			queue.add("Bob");
+			queue.add("Charlie");
+
+			// Display the queue
+			System.out.println("Queue: " + queue);
+
+			// Peek at the front element
+			System.out.println("Front element (peek): " + queue.peek());
+
+			// Remove elements from the queue
+			System.out.println("Removed element: " + queue.poll());
+			System.out.println("Queue after poll: " + queue);
+
+			// Check if the queue is empty
+			System.out.println("Is queue empty? " + queue.isEmpty());
+
+			// Add another element
+			queue.add("David");
+			System.out.println("Queue after adding another element: " + queue);
+		}
+	}
+
+Output:
+	Queue: [Alice, Bob, Charlie]
+	Front element (peek): Alice
+	Removed element: Alice
+	Queue after poll: [Bob, Charlie]
+	Is queue empty? false
+	Queue after adding another element: [Bob, Charlie, David]
+
+LinkedList - a linear data structure with a collection of multiple nodes, where each element stores its own data and a pointer to the location of next elements	
+			 the last link in a link list will point null and states its end of list.
+			 
 	
