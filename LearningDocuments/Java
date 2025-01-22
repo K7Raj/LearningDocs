@@ -1,3 +1,31 @@
+OOPS Concepts:
+	- Polymorphism : If one task is performed in different ways
+	- Encapsulation : Binding (or wrapping) code and data together into a single unit
+	- Object : Any entity that has state and behavior is known as an object
+	- Class : Collection of objects is called class. It is a logical entity.
+	- Abstraction : Hiding internal implementation and showing functionality only
+	- Inheritance : When one object acquires all the properties and behaviors of a parent object
+		parent-child relationship (is-a relationship)
+		Eg : Product (id, brand, cost)
+			 Televison extends Product (size, type, variation, ostype --> Television instance, id, brand, cost --> will be inherited from Product class)
+
+Other OOPS Concept,
+	- Coupling : refers to the knowledge or information or dependency of another class
+		Strong Coupling - if a class has details info of another class
+		Weak Coupling - We use private, protected and public to modify visibility level of class/method, we use interface for weaker type coupling
+	- Cohesion : refers to the level of a component which performs a single well-defined task
+		Strong Cohensive Class - (Single & Well-defined task performed) java.io coz, it has only I/O classes in it.
+		Weaker Cohensive Class - (split task into 2 parts) java.util coz, it has many other classes in it.
+	- Association : Association represents the relationship between the objects
+		One to One	 - 1 country have 1 Prime Minister
+		One to Many	 - 1 Prime Minister have Many Ministers
+		Many to One	 - 1 Minister have 1 Prime Minister
+		Many to Many - Many Ministers have many departments
+	- Aggregation : Aggregation is a way to achieve Association
+	- Composition : composition is also a way to achieve Association
+	
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+
 Data Structures:
 	- a way of storing and organizing data in system so that it can be used efficiently.
 	
