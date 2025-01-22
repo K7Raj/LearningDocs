@@ -5,6 +5,9 @@ OOPS Concepts:
 	- Class : Collection of objects is called class. It is a logical entity.
 	- Abstraction : Hiding internal implementation and showing functionality only
 	- Inheritance : When one object acquires all the properties and behaviors of a parent object
+		parent-child relationship (is-a relationship)
+		Eg : Product (id, brand, cost)
+			 Televison extends Product (size, type, variation, ostype --> Television instance, id, brand, cost --> will be inherited from Product class)
 
 Other OOPS Concept,
 	- Coupling : refers to the knowledge or information or dependency of another class
