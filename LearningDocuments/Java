@@ -1,3 +1,50 @@
+------------- Java 8 Topics and Notes -----------------
+*******************************************************************************
+Class & Objects
+Type Conversion
+Type Casting
+Method overriding
+Method Overloading
+Increment & Decrement Operator
+Stack and Heap
+Jagged and 3D Array
+String
+Mutable vs Immutable String
+StringBuffer & StringBuilder
+Static Variable
+Static Block
+Encapsulation
+Getter & Setter
+this and Super keyword
+constructor
+default vs parameterized constructor
+OOPS Concept
+Access Modifiers
+Dynamic Method Dispatch
+Functional Interface
+static
+Generics
+abstract keyword
+final keyword
+Object Class equals toString hashcode
+upcasting and downcasting
+Interface
+Enum
+lambda Expression
+Exception
+BufferReader and Scanner
+Multi Threading
+Thread priority and sleep
+Runnable vs Thread
+Collection API
+ArrayList
+Set
+Map
+Comparator & Comparable
+Stream API
+foreach method
+*******************************************************************************
+
 OOPS Concepts:
 	- Polymorphism : If one task is performed in different ways
 	- Encapsulation : Binding (or wrapping) code and data together into a single unit
