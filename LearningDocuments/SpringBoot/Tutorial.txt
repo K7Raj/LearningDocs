@@ -281,7 +281,45 @@ Field Injection with annotations and autowiring:
 			}		
 		
 		}
-			
+****************************************************************************************************
+Constructor Injection:
+
+	public class Controller{
+		private Service service;
+	
+		public Controller(Service service){
+			this.service = service;
+		}
+		
+		public void handleRequest(){
+			service.doSomething();
+		}
+	}
+	
+Setter Injection:
+	public class Controller{
+		private Service service;
+	
+		public void setService(Service service){
+			this.service = service;
+		}
+		
+		public void handleRequest(){
+			service.doSomething();
+		}
+	}
+	
+Field Injection
+	public class Controller{
+	
+		@Autowired
+		private Service service;
+		
+		public void handleRequest(){
+			service.doSomething();
+		}
+	}
+*************************************************************************************************************
 Annotation Autowiring and Qualifiers:
 	- on below if we autowired which will spring pick,
 		public class CricketCoach implements Coach {
