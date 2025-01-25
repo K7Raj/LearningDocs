@@ -1,0 +1,65 @@
+JPA :
+	RDBMS
+	JDBC
+		- ORM (Object Relational Mapping)
+		- Comparison for Object vs Tables, Columns for this we use ORM
+		- ORM will do class -> Table and Object -> Rows and Columns
+	Hibernate
+	
+Java Persistance API :
+	- We need tools to implement JPA in code, We use Hibernate for it.
+Eg:
+
+	Table : select * from Alien;
+
+	//POJO Class
+	@Getter
+	@Setter
+	@Entity
+	public class Alien {
+		@Id
+		private int id;
+		private String name;
+		private String language;
+	}
+	
+	//Main Class
+	public class MainProject{
+		public static void main(String[] args){
+			EntityManagerFactory emf = Persistance.createEntityManagerFactory("sqlHibernateConfigName"); //sqlHibernateConfigName - refer Prop file below
+			EntityManager em = emf.createEntityManager();
+			
+			//Retrive data from table
+			Alien a = em.find(Alien.class,4); //4 - row number from table
+			
+			//save data
+			Alien obj = new Alien();
+			obj.setId("1");
+			obj.setName("ABCD");
+			obj.setLanguage("Tamil");
+			
+			//before save we have to initiate transaction
+			em.getTransaction.begin();
+			em.persist(obj);
+			em.getTransaction.commit();
+		}
+	}
+	
+	//Property File (src.main.resources.META-INF.Persistance.xml)
+	<persistence version="2.1" 
+	  xmlns="http://xmlns.jcp.org/xml/ns/persistence" 
+	  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+	  xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/persistence http://xmlns.jcp.org/xml/ns/persistence/persistence_2_1.xsd">
+	  
+	  <persistence-unit name="sqlHibernateConfigName">
+		<properties>
+		  <property name="javax.persistence.jdbc.driver" value="com.mysql.jdbc.Driver"/>
+		  <property name="javax.persistence.jdbc.url" value="jdbc:mysql://localhost:3306/navin"/>
+		  <property name="javax.persistence.jdbc.user" value="root"/>
+		  <property name="javax.persistence.jdbc.password" value="root"/>
+		</properties>
+	  </persistence-unit>
+	  
+	</persistence>
+	
+	[NOte : persistence-unit can be defined with multiple name for different data base configurations]
