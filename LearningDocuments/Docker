@@ -1,0 +1,54 @@
+Docker :
+	A platform for building, running and shipping applications.
+	We can package all dependent apps and run it anwhere in diffrent systems as well.
+	
+Virtual Machines vs Containers :
+	Virtual Machines - an abdstraction of machine (physical hardware)
+	Container - An isolated env for running an application
+	
+Architecture :
+	Client server Architecture
+	client ---RestAPI--> server
+	
+	Windows --> both windows and linux containers
+	Linux --> only linux containers
+	IOS --> has inbuild Linux VM space to run Linux containers
+
+Installing Docker :
+	docker version
+
+Development Workflow:
+	cd <path_where_you_working>
+	docker build -t <tag_name> .
+	docker image ls
+	docker tag <Image_ID> <userName>/<RepoName>:<Image_Tag>
+	docker push <userName>/<RepoName>:<Image_Tag>
+	docker login -u <username>
+	password: enetr your password
+	docker pull <userName>/<RepoName>:<Image_Tag>
+	docker images ls
+	docker run <userName>/<RepoName>:<Image_Tag>
+	
+	docker ps -a
+	docker run -it <image_name> (it means interactive)
+	
+	apt 
+	apt list --> gives all packages installed
+	apt update --> before installing packages we need to do apt update to update pckg in databases
+	apt install nano
+	nano
+	apt remove nano
+	
+Linux File System:
+	/ - Root Directory
+		bin - binaries/programs
+		boot - file requires for booting
+		dev - devices (needed to access devices are stored here)
+		etc - editable text configuration
+		home - each user will have directory here
+		root - only root user will have permission to access this
+		lib - keeping library files like software library dependencies
+		var - log files, application databases
+		proc - files required to run processes
+
+Navigating File System:
