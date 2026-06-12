@@ -1,0 +1,562 @@
+🚀 Stage 1: Foundational Core Calculations & Math (Numbers & Primitives)
+This stage focuses on base structural data parsing, reductions, filtering operations, 
+pagination, and primitive arrays.
+
+📋 Input DataA numeric sequence containing repeating numbers, 
+positive limits, and a raw primitive array:[1, 2, 3, 8, 22, 56, 34, 13, 56, 18, 3, 8, 45]
+[10, 15, 8, 49, 25, 98, 98, 32, 15]Primitive array: {1, 5, 3, 7, 4}
+
+💻 Executable Java Codejavaimport java.util.Arrays;
+import java.util.Comparator;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.stream.Collectors;
+
+public class StageOneCore {
+    public static void main(String[] args) {
+        List<Integer> list = Arrays.asList(1, 2, 3, 8, 22, 56, 34, 13, 56, 18, 3, 8, 45);
+        List<Integer> myList = Arrays.asList(10, 15, 8, 49, 25, 98, 98, 32, 15);
+
+        // 1. Even Numbers Filtering
+        System.out.println("--- Even Numbers ---");
+        List<Integer> even = list.stream().filter(n -> n % 2 == 0).collect(Collectors.toList());
+        System.out.println(even);
+
+        // 2. Starts With Digit 1 Check
+        System.out.println("\n--- Starts With 1 ---");
+        list.stream().filter(x -> x.toString().startsWith("1")).forEach(n -> System.out.print(n + " "));
+        System.out.println();
+
+        // 3. Find Duplicates Using Set State Tracker
+        System.out.println("\n--- Duplicates (State Tracking) ---");
+        Set<Integer> set = new HashSet<>();
+        list.stream().filter(e -> !set.add(e)).forEach(n -> System.out.print(n + " "));
+        System.out.println();
+
+        // 4. Mathematical Reductions (Sum, Multiplier, Max)
+        System.out.println("\n--- Math Reductions ---");
+        List<Integer> simpleList = Arrays.asList(1, 2, 3, 4, 5);
+        int sum = simpleList.stream().reduce(0, (a, b) -> a + b);
+        int multi = simpleList.stream().reduce(1, (a, b) -> a * b);
+        int maxObj = simpleList.stream().reduce(Integer::max).orElse(0);
+        System.out.println("Sum: " + sum + " | Multiplier: " + multi + " | Max: " + maxObj);
+
+        // 5. Primitive Numeric Array Max Boundary extraction
+        System.out.println("\n--- Primitive Max Boundary ---");
+        int[] arr = {1, 5, 3, 7, 4};
+        int maxPrim = Arrays.stream(arr).max().getAsInt();
+        System.out.println("Max Primitive: " + maxPrim);
+
+        // 6. Pagination Window Slicing (Page 2, Size 3)
+        System.out.println("\n--- Pagination Window (Page 2, Size 3) ---");
+        int page = 2, size = 3;
+        List<Integer> pageData = myList.stream()
+                .skip((page - 1) * size)
+                .limit(size)
+                .collect(Collectors.toList());
+        System.out.println(pageData);
+    }
+}
+
+
+🖥️ Terminal Outputtext--- Even Numbers ---
+[2, 8, 22, 56, 34, 56, 18, 8]
+
+--- Starts With 1 ---
+1 13 18 
+
+--- Duplicates (State Tracking) ---
+56 3 8 
+
+--- Math Reductions ---
+Sum: 15 | Multiplier: 120 | Max: 5
+
+--- Primitive Max Boundary ---
+Max Primitive: 7
+
+--- Pagination Window (Page 2, Size 3) ---
+[49, 25, 98]
+
+
+*****************************************************************************************************
+
+🔤 Stage 2: Text Parsing & Character Aggregations (String Engineering)
+This stage covers text slicing, mutation pipelines, identification of duplicates versus unique entities, 
+structural collection sorting, and positional character index mapping operations.
+
+📋 Input DataSource phrase: 
+"Java articles are awesome"
+Unstructured letter blocks: ["aa", "bb", "cc", "dd", "ee", "AA", "ff", "ee"]
+
+💻 Executable Java Codejavaimport java.util.Arrays;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
+
+public class StageTwoStrings {
+    public static void main(String[] args) {
+        String str = "Java articles are awesome";
+        List<String> list = Arrays.asList("aa", "bb", "cc", "dd", "ee", "AA", "ff", "ee");
+
+        // 1. First Non-Repeated Character (Preserved Order Map Analysis)
+        System.out.println("--- First Non-Repeated Character (Map) ---");
+        Character chMap = str.chars().mapToObj(c -> (char) c)
+                .collect(Collectors.groupingBy(c -> c, LinkedHashMap::new, Collectors.counting()))
+                .entrySet().stream()
+                .filter(e -> e.getValue() == 1)
+                .map(Map.Entry::getKey)
+                .findFirst().orElse(null);
+        System.out.println("Result: " + chMap);
+
+        // 2. First Non-Repeated Character (Native Pointer Index Scan Loop)
+        System.out.println("\n--- First Non-Repeated Character (Index Pointer) ---");
+        Character chScan = str.chars().mapToObj(c -> (char) c)
+                .filter(c -> str.indexOf(c) == str.lastIndexOf(c))
+                .findFirst().orElse(null);
+        System.out.println("Result: " + chScan);
+
+        // 3. Duplicate Elements Extraction with Explicit Count Mapping
+        System.out.println("\n--- String Duplicates with Count Mapping ---");
+        Map<String, Long> dupMap = list.stream()
+                .map(String::toUpperCase)
+                .collect(Collectors.groupingBy(e -> e, Collectors.counting()))
+                .entrySet().stream()
+                .filter(e -> e.getValue() > 1)
+                .collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue));
+        System.out.println(dupMap);
+
+        // 4. Case-Insensitive String Array Flattening Engine
+        System.out.println("\n--- Lowercase Character Frequency Breakdown ---");
+        Map<String, Long> frequencyMap = Arrays.stream(str.replace(" ", "").split(""))
+                .map(String::toLowerCase)
+                .collect(Collectors.groupingBy(e -> e, Collectors.counting()));
+        System.out.println(frequencyMap);
+    }
+}
+🖥️ Terminal Outputtext--- First Non-Repeated Character (Map) ---
+Result: J
+
+--- First Non-Repeated Character (Index Pointer) ---
+Result: J
+
+--- String Duplicates with Count Mapping ---
+{AA=2, EE=2}
+
+--- Lowercase Character Frequency Breakdown ---
+{a=5, r=2, c=1, s=2, e=4, v=1, w=1, i=1, t=1, m=1, l=1, o=1}
+
+*****************************************************************************************************
+
+👔 Stage 3: Enterprise Records Data Aggregations (Object Matrix Models)
+
+This stage leverages domain data schemas (Employees), handling internal field properties mapping, 
+multi-tier downstreams (averagingDouble), collection structures nesting, and safe row data deduplications.
+
+📋 Input DataAn array of structural record variants including missing values and overlapping duplicate rows:
+
+Employee(1, "Keshav", "IT", 85000)
+Employee(2, "Ananya", "HR", 60000)
+Employee(3, "Raj", "IT", 95000)
+Employee(4, "Vikram", "Finance", 75000)
+Employee(5, "Priya", "HR", 65000)
+Employee(6, "Keshav", "IT", 80000) 
+
+(Duplicate Name Matrix check row)
+
+💻 Executable Java Codejavaimport java.util.Arrays;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
+
+class Employee {
+    private int id;
+    private String name;
+    private String department;
+    private double salary;
+
+    public Employee(int id, String name, String department, double salary) {
+        this.id = id;
+        this.name = name;
+        this.department = department;
+        this.salary = salary;
+    }
+
+    public int getId() { return id; }
+    public String getName() { return name; }
+    public String getDepartment() { return department; }
+    public double getSalary() { return salary; }
+
+    @Override
+    public String toString() {
+        return "Employee [id=" + id + ", name=" + name + ", department=" + department + ", salary=" + salary + "]";
+    }
+}
+
+public class StageThreeObjects {
+    public static void main(String[] args) {
+        List<Employee> employees = Arrays.asList(
+                new Employee(1, "Keshav", "IT", 85000),
+                new Employee(2, "Ananya", "HR", 60000),
+                new Employee(3, "Raj", "IT", 95000),
+                new Employee(4, "Vikram", "Finance", 75000),
+                new Employee(5, "Priya", "HR", 65000),
+                new Employee(6, "Keshav", "IT", 80000)
+        );
+
+        // 1. Safe Structural Core Grouping By Department Names
+        System.out.println("--- Employee Grouping By Department ---");
+        Map<String, List<Employee>> deptGroup = employees.stream()
+                .filter(e -> e.getDepartment() != null)
+                .collect(Collectors.groupingBy(Employee::getDepartment));
+        
+        deptGroup.forEach((dept, empList) -> {
+            System.out.print(dept + " -> ");
+            empList.forEach(e -> System.out.print(e.getName() + " "));
+            System.out.println();
+        });
+
+        // 2. Average Salary Downstream Reductions Processing
+        System.out.println("\n--- Average Salary Per Corporate Department ---");
+        Map<String, Double> avgSalaryMap = employees.stream()
+                .collect(Collectors.groupingBy(Employee::getDepartment, Collectors.averagingDouble(Employee::getSalary)));
+        System.out.println(avgSalaryMap);
+
+        // 3. Row Deduplication While Retaining Only First Insertion Occurrence
+        System.out.println("\n--- Unique Row Filtering (Retaining First Record Instance) ---");
+        List<Employee> uniqueEmployees = employees.stream()
+                .collect(Collectors.groupingBy(
+                        Employee::getName,
+                        LinkedHashMap::new, 
+                        Collectors.toList()
+                ))
+                .values().stream()
+                .map(subList -> subList.get(0)) 
+                .collect(Collectors.toList());
+
+        uniqueEmployees.forEach(System.out::println);
+    }
+}
+🖥️ Terminal Outputtext--- Employee Grouping By Department ---
+Finance -> Vikram 
+HR -> Ananya Priya 
+IT -> Keshav Raj Keshav 
+
+--- Average Salary Per Corporate Department ---
+{Finance=75000.0, HR=62500.0, IT=86666.66666666667}
+
+--- Unique Row Filtering (Retaining First Record Instance) ---
+Employee [id=1, name=Keshav, department=IT, salary=85000.0]
+Employee [id=2, name=Ananya, department=HR, salary=60000.0]
+Employee [id=3, name=Raj, department=IT, salary=95000.0]
+Employee [id=4, name=Vikram, department=Finance, salary=75000.0]
+Employee [id=5, name=Priya, department=HR, salary=65000.0]
+
+*****************************************************************************************************
+
+🛠️ Stage 4: Advanced Conversions, Arrays, Boxed Primitives, & 
+Joining OperationsThis stage covers advanced stream topics often encountered in technical screens: 
+converting between primitive and boxed arrays, handling multi-type inputs, slicing primitives, 
+joining datasets, and flattening character sets cleanly.
+
+📋 Input DataPrimitive Int Array: 
+int[] rawInts = {5, 12, 3, 19, 8}
+Boxed Integer Array: Integer[] 
+boxedInts = {10, 20, 30}
+Mixed Array Matrix: String[] 
+textBlocks = {"Core", "Java", "Advanced", "Streams"}
+String Arrays for Joining: ["A", "B", "C"]
+
+💻 Executable Java Codejavaimport java.util.Arrays;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.stream.Collectors;
+import java.util.stream.IntStream;
+import java.util.stream.Stream;
+
+public class StageFourAdvanced {
+    public static void main(String[] args) {
+        int[] rawInts = {5, 12, 3, 19, 8};
+        Integer[] boxedInts = {10, 20, 30};
+        String[] textBlocks = {"Core", "Java", "Advanced", "Streams"};
+
+        // 1. Primitive Array to Boxed List Conversion (int[] -> List<Integer>)
+        System.out.println("--- Primitive Array to Boxed List ---");
+        List<Integer> intList = Arrays.stream(rawInts)
+                .boxed() // Converts IntStream to Stream<Integer>
+                .collect(Collectors.toList());
+        System.out.println(intList);
+
+        // 2. Boxed List back to Primitive Array (List<Integer> -> int[])
+        System.out.println("\n--- Boxed List to Primitive Array ---");
+        int[] unboxedArr = intList.stream()
+                .mapToInt(Integer::intValue) // Unboxes elements to primitive int
+                .toArray();
+        System.out.println(Arrays.toString(unboxedArr));
+
+        // 3. Convert Object Array to Modifiable List (String[] -> List<String>)
+        System.out.println("\n--- Object Array to Modifiable List ---");
+        List<String> modifiableList = Stream.of(textBlocks)
+                .collect(Collectors.toList()); // Creates a fully safe, mutable ArrayList
+        modifiableList.add("Frameworks");
+        System.out.println(modifiableList);
+
+        // 4. Custom String Joining Sequence with Delimiters, Prefixes & Suffixes
+        System.out.println("\n--- String Joining String Alignment ---");
+        List<String> items = Arrays.asList("A", "B", "C");
+        String joinedResult = items.stream()
+                .collect(Collectors.joining(" -> ", "[Start: ", " :End]"));
+        System.out.println(joinedResult);
+
+        // 5. Partitioning Data into Bi-Groups (True/False Splits)
+        System.out.println("\n--- Data Partitioning (Threshold > 10) ---");
+        Map<Boolean, List<Integer>> partitionedData = Arrays.stream(rawInts)
+                .boxed()
+                .collect(Collectors.partitioningBy(num -> num > 10));
+        System.out.println("Passed (>10): " + partitionedData.get(true));
+        System.out.println("Failed (<=10): " + partitionedData.get(false));
+
+        // 6. Flat Mapping a Matrix Array into individual Character Tokens
+        System.out.println("\n--- Complex Matrix Flat Mapping to Characters ---");
+        List<Character> charTokens = Stream.of(textBlocks) // Stream<String>
+                .flatMap(word -> word.chars().mapToObj(c -> (char) c)) // Flatten down to continuous characters
+                .filter(Character::isUpperCase) // Keep only capital letters
+                .collect(Collectors.toList());
+        System.out.println(charTokens);
+
+        // 7. Primitive Range Iteration Sequence (Alternative to indexing For-loops)
+        System.out.println("\n--- Primitive Range Iteration (Index Generation Loop) ---");
+        IntStream.range(1, 5) // Bounds: 1 (inclusive) to 5 (exclusive) -> 1, 2, 3, 4
+                .forEach(idx -> System.out.print("Loop_" + idx + " "));
+        System.out.println();
+    }
+}
+🖥️ Terminal Outputtext--- Primitive Array to Boxed List ---
+[5, 12, 3, 19, 8]
+
+--- Boxed List to Primitive Array ---
+[5, 12, 3, 19, 8]
+
+--- Object Array to Modifiable List ---
+[Core, Java, Advanced, Streams, Frameworks]
+
+--- String Joining String Alignment ---
+[Start: A -> B -> C :End]
+
+--- Data Partitioning (Threshold > 10) ---
+Passed (>10): [12, 19]
+Failed (<=10): [5, 3, 8]
+
+--- Complex Matrix Flat Mapping to Characters ---
+[C, J, A, S]
+
+--- Primitive Range Iteration (Index Generation Loop) ---
+Loop_1 Loop_2 Loop_3 Loop_4 
+
+*****************************************************************************************************
+
+📘 Architecture Reference Notes1. 
+
+Intermediate vs Terminal Pipeline TrapsLazy Evaluation: 
+Streams do not execute intermediate operations 
+(.filter(), .map(), .flatMap()) 
+until a terminal action 
+(.collect(), .forEach(), .reduce()) is called.Single-Use 
+
+Rule: 
+1.A stream cannot be reused after a terminal operation has executed. 
+If you try to consume it again, it throws an IllegalStateException.
+
+2. Collection Engine ConversionsPrimitive Streams (IntStream, LongStream, DoubleStream): 
+Specialized for high performance. They prevent autoboxing overhead..boxed(): 
+Upgrades a primitive stream to an object stream (e.g., IntStream to Stream<Integer>). 
+This is necessary if you want to collect data into standard collections like a List or Set.Stream.of(primitiveArray) 
+Danger: Passing an unboxed primitive array (int[]) directly into Stream.of() 
+creates a single-element stream containing the array object itself (Stream<int[]>), rather than streaming individual numbers. 
+Use Arrays.stream(primitiveArray) instead.
+
+3. Core Collectors Decision MatrixCollectors.toMap(): 
+Converts elements to a Map. 
+Throws an IllegalStateException if duplicate keys are found. 
+To handle duplicates, always pass a merge function: (oldVal, newVal) -> newVal.Collectors.groupingBy(): 
+Groups incoming elements into a Map<Key, List<Value>>. 
+It uses a standard HashMap by default, which does not guarantee insertion order. 
+To maintain sequence order, 
+use the explicit signature: Collectors.groupingBy(classifier, LinkedHashMap::new, downstream).Collectors.partitioningBy(): 
+A specialized collector optimized for boolean evaluations. 
+It splits elements into exactly two groups mapped to true and false keys.
+
+*****************************************************************************************************
+
+1. Intermediate vs Terminal Pipeline TrapsExample 1A: 
+Lazy Evaluation (Nothing prints without a Terminal action)
+Intermediate operations will not execute until you chain a 
+terminal operation like .collect() or .forEach() at the end.javaimport java.util.Arrays;
+
+import java.util.List;
+
+List<Integer> numbers = Arrays.asList(1, 2, 3);
+
+// ❌ Trap: This prints ABSOLUTELY NOTHING because there is no terminal action.
+numbers.stream().filter(n -> {
+    System.out.println("Filtering: " + n); 
+    return n % 2 == 0;
+}); 
+
+// 🟢 Fix: Adding a terminal operation forces execution
+System.out.println("--- Terminal Triggered ---");
+numbers.stream().filter(n -> {
+    System.out.println("Filtering: " + n);
+    return n % 2 == 0;
+}).collect(java.util.stream.Collectors.toList());
+Output:text--- Terminal Triggered ---
+Filtering: 1
+Filtering: 2
+Filtering: 3
+
+-------------------------------------------------------------------------------------
+Example 1B: Single-Use Rule (IllegalStateException)
+You cannot reuse a stream object once a terminal operation has run on it.javaimport java.util.Arrays;
+import java.util.stream.Stream;
+
+Stream<String> stream = Stream.of("A", "B", "C");
+stream.forEach(System.out::println); // Terminal operation 1 consumes the stream
+
+try {
+    // ❌ Trap: This line throws IllegalStateException
+    long count = stream.count(); 
+} catch (IllegalStateException e) {
+    // 🟢 Fix: If you need to reuse data, create a fresh stream from the source list/array again.
+    System.out.println("Caught Expected Error: Stream has already been operated upon or closed");
+}
+
+Output:
+textA
+B
+C
+Caught Expected Error: Stream has already been operated upon or closed
+
+-------------------------------------------------------------------------------------
+
+2. Collection Engine ConversionsExample 
+
+2A: Primitive Streams & .boxed()
+Converting raw numeric primitives to standard object collections.javaimport java.util.Arrays;
+import java.util.List;
+import java.util.stream.Collectors;
+import java.util.stream.IntStream;
+
+// 1. High Performance Primitive Stream
+IntStream primitiveStream = IntStream.of(10, 20, 30);
+
+// 2. ❌ Trap: primitiveStream.collect(Collectors.toList()) will not compile!
+
+// 3. 🟢 Fix: Use .boxed() to convert IntStream to Stream<Integer>
+List<Integer> boxedList = primitiveStream
+                            .boxed() 
+                            .collect(Collectors.toList());
+System.out.println("Boxed Collection: " + boxedList);
+
+Output:textBoxed Collection: [10, 20, 30]
+
+-------------------------------------------------------------------------------------
+Example 2B: Stream.of(primitiveArray) DangerPassing a raw primitive array directly to Stream.of() treats the entire array structure as one single item.javaimport java.util.Arrays;
+import java.util.stream.Stream;
+
+int[] primitiveArray = {1, 2, 3};
+
+// ❌ Trap: Creates a Stream<int[]> with a size of 1 containing the memory address pointer
+System.out.print("Stream.of Count: ");
+System.out.println(Stream.of(primitiveArray).count()); 
+
+// 🟢 Fix: Use Arrays.stream() to unpack primitive elements properly into an IntStream
+System.out.print("Arrays.stream Count: ");
+System.out.println(Arrays.stream(primitiveArray).count());
+
+Output:textStream.of Count: 1
+Arrays.stream Count: 3
+
+-------------------------------------------------------------------------------------
+
+3. Core Collectors Decision MatrixExample 3A: Collectors.toMap() Key ClashesMaps will crash your thread if duplicate keys enter the collection pipeline without a merge function.javaimport java.util.Arrays;
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
+
+List<String> variants = Arrays.asList("Apple", "Banana", "Apple");
+
+try {
+    // ❌ Trap: Throws IllegalStateException due to duplicate key "Apple"
+    Map<String, Integer> badMap = variants.stream()
+        .collect(Collectors.toMap(k -> k, String::length));
+} catch (IllegalStateException e) {
+    // 🟢 Fix: Supply a merge function resolver (oldValue, newValue) -> choice
+    Map<String, Integer> safeMap = variants.stream()
+        .collect(Collectors.toMap(
+            k -> k, 
+            String::length, 
+            (existingValue, newValue) -> existingValue // Retains the first value matched
+        ));
+    System.out.println("Resolved Map: " + safeMap);
+}
+
+Output:textResolved Map: {Apple=5, Banana=6}
+
+-------------------------------------------------------------------------------------
+
+Example 3B: Collectors.groupingBy() Order ScramblingStandard configurations shuffle insertion metrics on execution.javaimport java.util.Arrays;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
+
+List<String> items = Arrays.asList("X", "A", "Z", "A", "X");
+
+// ❌ Trap: Uses HashMap internally. The original sequence sequence gets scrambled.
+Map<String, Long> scrambled = items.stream()
+    .collect(Collectors.groupingBy(k -> k, Collectors.counting()));
+System.out.println("Scrambled Map Keys: " + scrambled.keySet());
+
+// 🟢 Fix: Provide LinkedHashMap::new explicitly to lock down insertion sequence
+Map<String, Long> ordered = items.stream()
+    .collect(Collectors.groupingBy(
+        k -> k, 
+        LinkedHashMap::new, 
+        Collectors.counting()
+    ));
+System.out.println("Ordered Map Keys:   " + ordered.keySet());
+
+Output:textScrambled Map Keys: [A, X, Z]
+Ordered Map Keys:   [X, A, Z]
+
+-------------------------------------------------------------------------------------
+
+Example 3C: Collectors.partitioningBy() 
+Binary SplitSplitting elements into two rigid blocks based on a conditional true/false test.java
+
+import java.util.Arrays;
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
+
+List<Integer> marks = Arrays.asList(45, 80, 22, 95, 60);
+
+// 🟢 Collect into exactly two target groups: true (passed) and false (failed)
+Map<Boolean, List<Integer>> passingMatrix = marks.stream()
+    .collect(Collectors.partitioningBy(mark -> mark >= 50));
+
+System.out.println("Passed List (true):  " + passingMatrix.get(true));
+System.out.println("Failed List (false): " + passingMatrix.get(false));
+
+Output:textPassed List (true):  [80, 95, 60]
+Failed List (false): [45, 22]
+
+*****************************************************************************************************
